@@ -1,154 +1,194 @@
-# Footprint Direction Classification
+# 🐾 AI-Powered Animal Footprint Direction Detection
 
-A full-stack application for classifying animal footprint directions (North, South, East, West) using YOLOv8 classification model.
+An AI-powered full-stack application that classifies animal footprint images into four directional categories — **North, South, East, and West** — using a YOLOv8 image classification model.
 
-## Project Structure
+The project combines a Python-based machine learning backend with a React frontend to provide image-based predictions and model performance insights.
 
+## 🚀 Project Overview
+
+This project aims to identify the direction represented by an animal footprint image using deep learning.
+
+Users can upload footprint images, receive predicted directions with confidence scores, and view model evaluation metrics through a web interface.
+
+## ✨ Key Features
+
+- **Footprint Classification:** Classifies footprint images into North, South, East, and West.
+- **YOLOv8 Model:** Uses YOLOv8n-cls for image classification.
+- **Image Upload:** Provides an interface to upload footprint images.
+- **Prediction Confidence:** Displays prediction results with confidence scores.
+- **Model Evaluation:** Displays model metrics and confusion matrix.
+- **Prediction History:** Provides access to recent prediction records.
+- **REST API:** Uses FastAPI to connect the frontend and machine learning model.
+
+## 🛠️ Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Machine Learning | YOLOv8, PyTorch |
+| Backend | FastAPI |
+| Frontend | React.js |
+| Build Tool | Vite |
+| Styling | Tailwind CSS |
+| Image Processing | OpenCV, Pillow |
+| Data Processing | NumPy, Pandas |
+| Visualization | Matplotlib, Seaborn |
+
+## 📂 Project Structure
+
+```text
+AI-Powered-Footprint-Direction-Detection/
+│
+├── api.py
+├── train_yolov8.py
+├── infer.py
+├── requirements.txt
+│
+├── frontend/
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   └── src/
+│       ├── App.jsx
+│       ├── index.css
+│       ├── main.jsx
+│       └── pages/
+│           ├── Home.jsx
+│           └── Metrics.jsx
+│
+├── runs/
+│   └── classify/
+│       └── train/
+│           └── weights/
+│               └── best.pt
+│
+├── static/
+│   ├── confusion_matrix.png
+│   └── overlays/
+│
+├── QUICKSTART.md
+├── DETAILED_DOCUMENTATION.md
+├── TRAINING_README.md
+├── DISTRIBUTION_GUIDE.md
+├── README_DISTRIBUTION.md
+├── start_backend.bat
+└── start_backend.sh
 ```
-.
-├── api.py                 # FastAPI backend server
-├── train_yolov8.py        # Training script
-├── infer.py               # CLI inference script
-├── requirements.txt       # Python dependencies
-├── frontend/              # React frontend
-│   ├── src/
-│   │   ├── App.jsx
-│   │   ├── pages/
-│   │   │   ├── Home.jsx      # Image upload and prediction
-│   │   │   └── Metrics.jsx   # Model metrics and prediction history
-│   └── package.json
-├── data/                  # Training data
-│   ├── train/
-│   │   ├── North/
-│   │   ├── South/
-│   │   ├── East/
-│   │   └── West/
-│   └── val/
-│       ├── North/
-│       ├── South/
-│       ├── East/
-│       └── West/
-└── runs/                  # Training outputs
-    └── classify/
-        └── train/
-            └── weights/
-                └── best.pt  # Trained model
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-## Setup
+```bash
+cd YOUR_REPOSITORY_NAME
+```
 
-### 1. Install Python Dependencies
+Replace the URL and repository name with your actual GitHub repository details.
+
+### 2. Install Python Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Install Frontend Dependencies
+### 3. Start the Backend
+
+```bash
+python api.py
+```
+
+The backend API runs at:
+
+```text
+http://127.0.0.1:8001
+```
+
+### 4. Install Frontend Dependencies
+
+Open another terminal:
 
 ```bash
 cd frontend
 npm install
 ```
 
-### 3. Train the Model (if not already trained)
+### 5. Start the Frontend
 
 ```bash
-python train_yolov8.py
-```
-
-## Running the Application
-
-### Option 1: Run Backend and Frontend Separately
-
-**Terminal 1 - Start Backend API:**
-```bash
-python api.py
-```
-The API will run on `http://127.0.0.1:8001`
-
-**Terminal 2 - Start Frontend:**
-```bash
-cd frontend
-npm run dev
-```
-The frontend will run on `http://localhost:5173` (or another port if 5173 is taken)
-
-### Option 2: Use the Startup Script
-
-**Windows:**
-```bash
-start_backend.bat
-```
-
-**Linux/Mac:**
-```bash
-chmod +x start_backend.sh
-./start_backend.sh
-```
-
-Then in another terminal:
-```bash
-cd frontend
 npm run dev
 ```
 
-## Usage
+Open the local URL displayed in your terminal (normally `http://localhost:5173`).
 
-1. **Upload an Image**: Go to the Home page and upload a footprint image
-2. **View Prediction**: The model will predict the direction (North, South, East, West) with confidence score
-3. **View Metrics**: Go to the Metrics page to see:
-   - Overall model accuracy
-   - Confusion matrix
-   - Recent prediction history
+## 🧠 Model Information
 
-## API Endpoints
+- **Model Architecture:** YOLOv8n-cls
+- **Model Type:** Image Classification
+- **Input Image Size:** 224 × 224
+- **Classification Categories:**
+  - North
+  - South
+  - East
+  - West
+- **Trained Model File:** `runs/classify/train/weights/best.pt`
 
-- `POST /predict` - Upload an image and get prediction
-- `GET /metrics` - Get model metrics from validation results
-- `GET /predictions` - Get prediction history (last 100 predictions)
-- `GET /static/*` - Serve static files (overlay images, confusion matrix)
+## 🔗 API Endpoints
 
-## Model Information
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/predict` | Upload an image and receive a prediction |
+| GET | `/metrics` | Retrieve model evaluation metrics |
+| GET | `/predictions` | Retrieve recent prediction history |
+| GET | `/static/*` | Access static result files |
 
-- **Model**: YOLOv8n-cls (nano classification model)
-- **Classes**: North, South, East, West
-- **Input Size**: 224x224
-- **Training**: See `TRAINING_README.md` for details
+API documentation is available at:
 
-## Troubleshooting
+```text
+http://127.0.0.1:8001/docs
+```
 
-### Backend Issues
+## 📊 Model Evaluation
 
-- **Model not found**: Make sure you've trained the model first using `train_yolov8.py`
-- **Port already in use**: Change the port in `api.py` (line with `uvicorn.run`)
+The project includes a confusion matrix visualization to help understand the model's classification performance.
 
-### Frontend Issues
+Available file:
 
-- **CORS errors**: Make sure the backend is running and the CORS origins in `api.py` match your frontend URL
-- **API connection failed**: Check that `VITE_API_BASE` environment variable is set correctly, or the default `http://127.0.0.1:8001` is correct
+`static/confusion_matrix.png`
 
-### Common Issues
+## 📚 Additional Documentation
 
-- **Image upload fails**: Make sure the image is a valid format (jpg, png, webp, etc.)
-- **Metrics not loading**: Ensure the validation results exist in `runs/classify/val/`
+For more technical information, refer to:
 
-## Development
+- `DETAILED_DOCUMENTATION.md` – Detailed project documentation.
+- `QUICKSTART.md` – Quick setup instructions.
+- `TRAINING_README.md` – Model training information.
+- `DISTRIBUTION_GUIDE.md` – Project distribution guide.
 
-### Backend Development
+## 🔮 Future Improvements
 
-The backend uses FastAPI. To see the API documentation:
-- Swagger UI: `http://127.0.0.1:8001/docs`
-- ReDoc: `http://127.0.0.1:8001/redoc`
+- Improve classification performance with additional training data.
+- Expand the number of footprint classification categories.
+- Improve the user interface and prediction visualization.
+- Explore real-time footprint image classification.
 
-### Frontend Development
+## 👩‍💻 Project Information
 
-The frontend uses React with Vite. Hot reload is enabled during development.
+**Project Name:** AI-Powered Animal Footprint Direction Detection
 
-## Production Deployment
+**Domain:** Artificial Intelligence and Machine Learning
 
-For production:
-1. Build the frontend: `cd frontend && npm run build`
-2. Serve the built files with a web server (nginx, etc.)
-3. Run the backend with a production ASGI server (gunicorn with uvicorn workers)
-4. Set up proper CORS origins in `api.py`
+**Primary Language:** Python
+
+**Model:** YOLOv8
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository and its documentation.
+
+**Thank you for visiting my project!**
+
 
